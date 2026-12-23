@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarabe para la Mozealina</title>
+  <style>
+    :root {
+      --bg-1: #0b0d12;
+      --bg-2: #161b26;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #f4f5f7;
+      --text-muted: #9aa3b2;
+      --accent: #d4af6a;
+      --accent-hover: #e5c382;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #1c2233 0%, var(--bg-1) 55%, #07080b 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 24px;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.22;
+      animation: float 14s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #d4af6a;
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #4f6d9a;
+      bottom: -120px;
+      right: -80px;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    .particle {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: rise linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .product-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+      animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card.hidden {
+      opacity: 0;
+      transform: scale(0.92) translateY(18px);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(26px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(212, 175, 106, 0.3);
+      background: rgba(212, 175, 106, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .image-wrapper {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 22px;
+      border-radius: 22px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .image-wrapper img {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0b0d12;
+      background: var(--accent);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 24px rgba(212, 175, 106, 0.2);
+    }
+
+    .order-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(212, 175, 106, 0.32);
+    }
+
+    .order-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .final-message {
+      position: fixed;
+      z-index: 2;
+      max-width: 560px;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.9s ease 0.45s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+
+    .final-message.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .final-message h2 {
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-main);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .final-message .sub-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="product-card" id="productCard">
+    <span class="badge">Edición Especial · 24 Dic</span>
+
+    <div class="image-wrapper">
+      <img src="frasco.png" alt="Jarabe para la Mozealina" />
+    </div>
+
+    <h1>Jarabe para la Mozealina</h1>
+    <p class="subtitle">
+      Fórmula concentrada de última generación. Resultados inmediatos ante síntomas de falta de límites.
+    </p>
+
+    <button class="order-btn" id="orderBtn">Pedir</button>
+  </main>
+
+  <section class="final-message" id="finalMessage">
+    <h2>en camino...</h2>
+    <p class="sub-note">courtesy</p>
+  </section>
+
+  <script>
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("div");
+      p.className = "particle";
+      const size = Math.random() * 3 + 1.5;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${Math.random() * 100}vw`;
+      p.style.animationDuration = `${Math.random() * 12 + 10}s`;
+      p.style.animationDelay = `${Math.random() * -20}s`;
+      document.body.appendChild(p);
+    }
+
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1585437458714202282/8HL88P_Oyb-c4MXG46dxLtoPb87T0yxduKhhcObVQ-0dOGQDR1NyiZTFYTlS0U6GasxV";
+    const orderBtn = document.getElementById("orderBtn");
+    const productCard = document.getElementById("productCard");
+    const finalMessage = document.getElementById("finalMessage");
+    let pedidoEnviado = false;
+
+    orderBtn.addEventListener("click", async () => {
+      if (pedidoEnviado) return;
+      pedidoEnviado = true;
+      orderBtn.disabled = true;
+
+      productCard.classList.add("hidden");
+      finalMessage.classList.add("visible");
+
+      const payload = {
+        username: "Farmacia Santa Paciencia",
+        embeds: [
+          {
+            title: "Pedido registrado: Jarabe para la Mozealina 500mg",
+            description: "Acaban de darle a **Pedir** en la página del regalo.",
+            color: 0xd4af6a,
+            fields: [
+              { name: "Rx#", value: "07-MOZAS-2412", inline: true },
+              { name: "Estado", value: "Sin stock / En camino", inline: true }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+      } catch (err) {
+        console.warn("No se pudo enviar la notificación a Discord:", err);
+      }
+    });
+  </script>
+</body>
+</html>
